@@ -1,0 +1,356 @@
+{
+	"info": {
+		"_postman_id": "a367b1c3-123d-4d21-8d17-ed129c973624",
+		"name": "Leave Management System APIs",
+		"description": "Postman Collection for Leave Management System backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17703697"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeCode\": \"EMP010\",\n  \"name\": \"Suresh Kumar\",\n  \"email\": \"suresh@example.com\",\n  \"department\": \"Finance\",\n  \"role\": \"employee\",\n  \"joinDate\": \"2025-10-19\",\n  \"password\": \"test123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.environment.set('access_token', pm.response.json().access_token);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{employee_email}}\",\n  \"password\": \"{{employee_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employees",
+			"item": [
+				{
+					"name": "Seed Employees",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/employees/seed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employees",
+								"seed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Leave Balance",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/employees/me/leave-balance",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"employees",
+								"me",
+								"leave-balance"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Leaves",
+			"item": [
+				{
+					"name": "Apply Leave",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"leaveType\": \"sick\",\n  \"startDate\": \"2025-10-21\",\n  \"endDate\": \"2025-10-23\",\n  \"reason\": \"Fever recovery\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leaves",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leaves"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Leaves",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/leaves",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leaves"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Get My Leaves",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/leaves",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"leaves"
+									]
+								}
+							},
+							"_postman_previewlanguage": null,
+							"header": null,
+							"cookie": [],
+							"body": null
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Approvals",
+			"item": [
+				{
+					"name": "Pending Approvals",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/approvals/pending",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals",
+								"pending"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Approve Leave",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"approverType\": \"reporting_manager\",\n  \"comments\": \"Approved from my side\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/approvals/leaves/{{leave_id}}/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"approvals",
+								"leaves",
+								"{{leave_id}}",
+								"approve"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Leave Summary",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/leave-summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"leave-summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pending Approvals (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/pending-approvals",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"admin",
+								"pending-approvals"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000/api"
+		},
+		{
+			"key": "access_token",
+			"value": ""
+		},
+		{
+			"key": "employee_email",
+			"value": "rohit@example.com"
+		},
+		{
+			"key": "employee_password",
+			"value": "password"
+		}
+	]
+}
