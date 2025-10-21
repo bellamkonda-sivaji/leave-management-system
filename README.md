@@ -14,6 +14,7 @@ This repository is a completed assignment scaffold for an **Office Leave Managem
 ## Quick start
 1. Copy `.env.example` to `.env` and update DB credentials
 2. `npm install`
+3. To seed the data run    `npm run seed`
 3. Run migrations: `npm run migration:run` (or use synchronize=true for dev)
 4. `npm run start:dev`
 5. Use Postman or the provided endpoints
