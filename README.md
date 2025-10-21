@@ -20,5 +20,5 @@ This repository is a completed assignment scaffold for an **Office Leave Managem
 5. Use Postman or the provided endpoints
 
 ## Tests
-Run `npm test`
+Run `npm test`  
 
